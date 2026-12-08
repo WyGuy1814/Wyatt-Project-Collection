@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamond Article</title>
+    <style>
+        :root { --navy: #212529; --gold: #ffc800; --blue: #287fcb; --ink: #34425a; --muted: #687890; --line: #e2eaf3; }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; padding: 84px 18px 56px; color: var(--ink); font: 16px/1.75 system-ui, -apple-system, "Segoe UI", sans-serif; background: linear-gradient(180deg, #f4f8fd 0, #fbfcfe 380px, #f4f7fb 100%); }
+        .site-ribbon { position: fixed; z-index: 1000; inset: 0 0 auto; min-height: 68px; padding: 0 max(5vw, 20px); display: flex; align-items: center; justify-content: space-between; gap: 24px; background: #212529; color: #fff; font: 700 14px/1.2 Arial, sans-serif; box-shadow: 0 2px 10px #0004; }
+        .site-ribbon a { color: #fff; text-decoration: none; }
+        .site-ribbon .brand { color: #ffc800; font-size: 18px; letter-spacing: .06em; text-transform: uppercase; }
+        .site-ribbon nav { display: flex; flex-wrap: wrap; gap: clamp(12px, 3vw, 32px); }
+        .site-ribbon nav a { text-transform: uppercase; letter-spacing: .05em; }
+        .site-ribbon nav a:hover, .site-ribbon nav a[aria-current="page"] { color: #ffc800; }
+        main { width: min(850px, 100%); margin: 0 auto; }
+        article { padding: clamp(24px, 5vw, 54px); background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 14px 36px rgba(33, 37, 41, .07); }
+        article > header { padding-bottom: 24px; margin-bottom: 30px; border-bottom: 1px solid var(--line); }
+        article h1, article h2 { color: var(--navy); font-family: Georgia, "Times New Roman", serif; line-height: 1.25; }
+        article h1 { margin: 0 0 12px; font-size: clamp(2rem, 5vw, 2.8rem); letter-spacing: -.02em; }
+        article > header p { margin: 0; color: var(--muted); font-size: 1.08rem; }
+        article section { margin: 0 0 44px; padding: 35px 38px; background: #f8faff; border: 1px solid #e8eef7; border-left: 4px solid var(--blue); border-radius: 14px; }
+        article section:last-child { margin-bottom: 0; }
+        article h2 { margin: 0 0 12px; font-size: 1.55rem; }
+        article ul { margin: 0; padding-left: 1.3rem; }
+        article li { padding-left: .2rem; margin: 0 0 10px; }
+        article li:last-child { margin-bottom: 0; }
+        article li::marker { color: var(--blue); }
+        article strong { color: #263955; }
+        article ol strong { color: #574887; font-weight: 700; }
+        article em { color: #574887; }
+        .return-top-wrap { padding-top: 24px; text-align: center; }
+        .return-top { display: inline-block; padding: 14px 26px; border: 1px solid #e4b500; border-radius: 7px; background: #ffc800; color: #212529; font-size: .9rem; font-weight: 700; letter-spacing: .04em; text-decoration: none; text-transform: uppercase; transition: background-color .15s ease, transform .15s ease; }
+        .return-top:hover { background: #e9b900; transform: translateY(-1px); }
+        .history-image { margin: 22px auto 6px; text-align: center; }
+        .history-image img { display: block; width: min(100%, 520px); height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 20px rgba(33, 37, 41, .1); }
+        .history-image iframe { display: block; width: min(100%, 640px); aspect-ratio: 16 / 9; height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 20px rgba(33, 37, 41, .1); }
+        .history-image iframe.tableau-embed { width: min(100%, 760px); aspect-ratio: 4 / 3; }
+        .history-image figcaption { margin-top: 8px; color: var(--muted); font-size: .9rem; }
+        @media (max-width: 520px) {
+            body { padding: 100px 12px 32px; }
+            .site-ribbon { padding: 12px 16px; align-items: flex-start; flex-direction: column; gap: 10px; }
+            .site-ribbon nav { gap: 14px; }
+            article { border-radius: 15px; }
+            article section { padding: 29px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body id="page-top">
+    <header class="site-ribbon">
+        <a class="brand" href="index.html">Wyatt Gillespie</a>
+        <nav aria-label="Main navigation">
+            <a href="index.html">My Resume</a>
+            <a href="fromscratch.html" aria-current="page">Diamond Article</a>
+            <a href="webapp.html">Gem Blast Game</a>
+        </nav>
+    </header>
+    <main>
+        <article>
+            <header>
+                <h1>The Story of Lab-Grown Diamonds</h1>
+                <p>From a high-pressure experiment to modern gemstone laboratories, lab-grown diamonds have changed how diamonds are made and used.</p>
+            </header>
+
+            <section>
+                <h2>A Brief History</h2>
+                <ul>
+                    <li><strong>1954 — The first lab diamond:</strong> Scientist H. Tracy Hall created the first lab-grown diamonds at General Electric. They were too tiny for jewelry.</li>
+                    <li><strong>BYU’s breakthrough:</strong> Hall joined Brigham Young University as a chemistry professor and invented two diamond-making machines—the tetrahedral press and cubic press—to get around government secrecy surrounding his first press.</li>
+                    <li><strong>Mid-1990s:</strong> Laboratories began growing larger, gem-quality diamonds suitable for jewelry.
+                        <figure class="history-image">
+                            <img src="assets/img/hallHPHT.jpg" alt="H. Tracy Hall standing beside a high-pressure diamond press">
+                            <figcaption>H. Tracy Hall beside a high-pressure diamond press.</figcaption>
+                        </figure>
+                    </li>
+                    <li><strong>Two main methods today:</strong>
+                        <ul>
+                            <li><strong>HPHT</strong> (High Pressure High Temperature), descended from Hall’s presses, uses extreme heat and pressure.</li>
+                            <li><strong>CVD</strong> (Chemical Vapor Deposition), a newer method, grows diamonds from carbon-rich gas in a vacuum chamber.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Today:</strong> Modern laboratories can grow large, colorless diamonds over 10 carats.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Fun Facts</h2>
+                <ul>
+                    <li><strong>100% real diamonds:</strong> Lab-grown diamonds have the same chemical makeup as mined diamonds, unlike lookalikes such as cubic zirconia.</li>
+                    <li><strong>Mostly for industry:</strong> Most lab-grown diamonds are used for industrial cutting, grinding, and drilling rather than in rings.</li>
+                     <li><strong>Unique properties:</strong>
+                        <ol><li><strong>Magnetic:</strong> tiny metal specks trapped inside during growth can make some lab diamonds stick to a magnet.</li>
+                            <li><strong>Glow:</strong> florescence causes some diamonds to glow blue, green, pink, orange or yellow under UV light</li>
+                            <li><strong>Color:</strong> Adding nitrogen can make a diamond yellow, while adding boron can make it blue.</li>
+                         </ol></li>
+                    <li><strong>Different shapes:</strong> Natural diamonds form as eight-sided pyramids, HPHT diamonds can look blocky, and CVD diamonds grow in flat layers.</li>
+                </ul>
+                <figure class="history-image">
+                    <iframe src="https://www.youtube.com/embed/Rrq0D_vEulg" title="How lab grown diamonds are made" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    <figcaption>How lab grown diamonds are made.</figcaption>
+                </figure>
+            </section>
+
+            <section>
+                <h2>Market Impact</h2>
+                <ul>
+                    <li><strong>More common than ever:</strong> Lab-grown diamonds are widely available in jewelry stores. Clear labeling matters because they cost much less than natural diamonds.</li>
+                </ul>
+                <figure class="history-image">
+                    <iframe class="tableau-embed" src="https://public.tableau.com/views/Diamond_Pricing_Seboni/NaturalvsLab-Grown?:showVizHome=no&amp;:embed=true" title="Natural versus lab-grown diamond pricing comparison" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <figcaption>Market compairison: lab grown vs natural diamonds.</figcaption>
+                </figure>
+                <ul>
+                    <li><strong>The tiny diamond problem:</strong> Jewelers buy tiny diamonds, called <em>melee</em>, in batches of thousands. Undisclosed lab-grown diamonds can be mixed in with natural ones.</li>
+                    <li><strong>High-tech detection:</strong> Lab-grown diamonds can pass standard diamond testers. Specialized machines can identify microscopic growth patterns, and lab-grown diamonds may be laser-inscribed for identification.</li>
+                </ul>
+            </section>
+        </article>
+        <div class="return-top-wrap"><a class="return-top" href="#page-top">Return to Top</a></div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,118 @@
+/* Keep the fixed top navigation opaque, including at the top of the page. */
+#mainNav {
+  background-color: #212529 !important;
+  opacity: 1;
+}
+
+/* Give the home page headings a clear, consistent type style. */
+header.masthead,
+header.masthead * {
+  -webkit-text-stroke: 0;
+}
+
+header.masthead .masthead-subheading {
+  color: #fff;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 600;
+  text-shadow: 0 2px 5px #000;
+}
+
+header.masthead .masthead-heading {
+  color: #fff;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  text-shadow: 0 3px 8px #000;
+}
+
+.page-section .section-heading,
+.page-section h4,
+.portfolio-modal h2 {
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+}
+
+.page-section .section-subheading {
+  color: #555 !important;
+  font-family: "Roboto Slab", Georgia, serif;
+}
+
+.byu-mark .fa-circle {
+  color: #002e5d;
+}
+
+.byu-mark .byu-y {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.92em;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.skills-section {
+  background: #fff;
+}
+
+.skills-intro {
+  max-width: 620px;
+  margin: 0 auto 3rem;
+  color: #5a5a5a;
+  font-family: "Roboto Slab", Georgia, serif;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.skill-card {
+  min-height: 210px;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid #e5dcc5;
+  border-radius: 0.75rem;
+  box-shadow: 0 5px 16px rgba(33, 37, 41, 0.08);
+}
+
+.skill-icon {
+  display: inline-grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-bottom: 0.85rem;
+  place-items: center;
+  color: #fff;
+  background: #212529;
+  border-radius: 50%;
+}
+
+.skill-card h3 {
+  margin: 0 0 0.6rem;
+  color: #212529;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.skill-card p {
+  margin: 0;
+  color: #555;
+  line-height: 1.6;
+}
+
+@media (max-width: 767px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}

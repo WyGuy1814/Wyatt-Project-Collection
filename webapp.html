@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gem Blast Game</title>
+  <style>
+    :root { color-scheme: light; --gem:#287fcb; --ink:#26334b; --panel:#fff; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; padding:96px 16px 45px; color:var(--ink); font-family:system-ui,sans-serif; background:radial-gradient(ellipse at 50% 0,#fff,#edf5ff 72%); }
+    .site-ribbon { position:fixed; z-index:1000; inset:0 0 auto; min-height:68px; padding:0 max(5vw,20px); display:flex; align-items:center; justify-content:space-between; gap:24px; background:#fff; color:#26334b; font:700 14px/1.2 Arial,sans-serif; box-shadow:0 2px 12px #1730571a; border-bottom:1px solid #e2eaf5; }
+    .site-ribbon a { color:#26334b; text-decoration:none; }
+    .site-ribbon .brand { color:#287fcb; font-size:18px; letter-spacing:.06em; text-transform:uppercase; }
+    .site-ribbon nav { display:flex; flex-wrap:wrap; gap:clamp(12px,3vw,32px); }
+    .site-ribbon nav a { text-transform:uppercase; letter-spacing:.05em; }
+    .site-ribbon nav a:hover,.site-ribbon nav a[aria-current="page"] { color:#287fcb; }
+    main { width:min(980px,100%); margin:auto; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px; }
+    h1 { margin:0; color:#284d88; font:700 clamp(2rem,6vw,3rem)/1 Georgia,serif; letter-spacing:.04em; }
+    .balance { display:flex; gap:18px; padding:10px 17px; border:1px solid #dae5f2; border-radius:999px; background:#fff; color:#354765; font-weight:700; box-shadow:0 4px 14px #233d6312; }
+    .layout { display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:18px; align-items:start; }
+    .board-wrap,.panel { background:#fff; border:1px solid #e1e9f3; border-radius:18px; box-shadow:0 16px 40px #233d6314; }
+    .board-wrap { padding:12px; overflow:hidden; }
+    canvas { display:block; width:100%; height:auto; border-radius:12px; background:radial-gradient(ellipse at 50% 8%,#fff,#f2f7ff 76%,#eaf2ff); }
+    .panel { padding:20px; }
+    .panel h2 { margin:0 0 8px; font-size:1.15rem; }
+    .hint { color:#687890; font-size:.9rem; line-height:1.5; margin:0 0 18px; }
+    label { display:grid; gap:6px; margin:13px 0; color:#40516d; font-size:.9rem; }
+    input,select { width:100%; padding:10px; color:#26334b; background:#f8faff; border:1px solid #d6e1ef; border-radius:8px; font:inherit; }
+    input[type="range"] { padding:0; accent-color:#5479e8; }
+    .drop { width:100%; border:0; padding:13px; margin-top:5px; color:white; background:linear-gradient(135deg,#597dec,#9b65e8); border-radius:9px; font-weight:900; letter-spacing:.1em; cursor:pointer; box-shadow:0 5px 16px #6c78e94d; }
+    .reset { width:100%; margin-top:9px; padding:10px; border:1px solid #d6e1ef; border-radius:9px; background:#fff; color:#40516d; font:700 .9rem system-ui,sans-serif; cursor:pointer; }
+    .end-screen { position:fixed; z-index:2000; inset:0; display:grid; place-items:center; padding:20px; background:#14213dcc; backdrop-filter:blur(7px); }
+    .end-screen[hidden] { display:none; }
+    .end-card { width:min(420px,100%); padding:32px; text-align:center; background:#fff; border:1px solid #e1e9f3; border-radius:22px; box-shadow:0 24px 80px #14213d55; }
+    .end-card h2 { margin:0 0 10px; color:#354c83; font:700 2rem Georgia,serif; }
+    .end-card p { color:#687890; line-height:1.6; margin:0 0 22px; }
+    .drop:hover { filter:brightness(1.08); }.drop:disabled { opacity:.55; cursor:wait; }
+    .message { min-height:54px; margin:15px 0 0; text-align:center; color:#5469c8; font-weight:700; }
+    .history { border-top:1px solid #e4ebf4; margin-top:14px; padding-top:12px; color:#687890; font-size:.88rem; }
+    @media(max-width:700px) { .layout { grid-template-columns:1fr; }.panel { order:-1; }.panel form { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }.panel h2,.hint,.drop,.reset,.message,.history { grid-column:1/-1; } }
+  </style>
+</head>
+<body>
+  <header class="site-ribbon">
+    <a class="brand" href="index.html">Wyatt Gillespie</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">My Resume</a>
+      <a href="fromscratch.html">Diamond Article</a>
+      <a href="webapp.html" aria-current="page">Gem Blast Game</a>
+    </nav>
+  </header>
+  <main>
+    <header><h1>GEM BLAST GAME</h1><div class="balance"><span>Score: <strong id="score">0</strong></span><span>Balls: <strong id="ballsLeft">10</strong></span></div></header>
+    <div class="layout">
+      <section class="board-wrap" aria-label="Gem Drop game board"><canvas id="board" aria-label="Gem Drop launcher, bouncing orb, and target gems"></canvas></section>
+      <section class="panel">
+        <h2>Clear the target gems</h2>
+        <p class="hint">Aim your launcher, then send a shining orb through the gem field. Each glowing target you hit disappears and adds to your score.</p>
+        <form id="controls">
+          <label>Gem field<select id="rows"><option value="7" selected>Small</option><option value="9">Classic</option><option value="11">Large</option><option value="13">Expert</option></select></label>
+          <label>Aim angle <span id="angleLabel">0 deg</span><input id="angle" type="range" min="-90" max="90" value="0"></label>
+          <button class="drop" id="drop" type="submit">LAUNCH ORB</button>
+        </form>
+        <button class="reset" id="reset" type="button">New Game</button>
+        <p class="message" id="message" aria-live="polite">Aim toward the glowing target gems and launch!</p>
+        <div class="history" id="history">Targets cleared: <span id="cleared">0</span> / <span id="targetCount">0</span></div>
+      </section>
+    </div>
+  </main>
+  <section class="end-screen" id="endScreen" role="dialog" aria-modal="true" aria-labelledby="endTitle" hidden>
+    <div class="end-card">
+      <h2 id="endTitle">Game Over</h2>
+      <p id="endMessage"></p>
+      <button class="drop" id="retryButton" type="button">RETRY LEVEL</button>
+      <button class="reset" id="nextLevelButton" type="button" hidden>NEXT LEVEL</button>
+    </div>
+  </section>
+  <script>
+    const canvas = document.querySelector('#board');
+    const ctx = canvas.getContext('2d');
+    const rowsInput = document.querySelector('#rows');
+    const angleInput = document.querySelector('#angle');
+    const dropButton = document.querySelector('#drop');
+    const resetButton = document.querySelector('#reset');
+    const endScreen = document.querySelector('#endScreen');
+    const nextLevelButton = document.querySelector('#nextLevelButton');
+    const levels = [7,9,11,13];
+    let width = 0, height = 0, dpr = 1, rows = Number(rowsInput.value);
+    let pegs = [], orb = null, particles = [], score = 0, ballsLeft = 10, targetTotal = 0, targetsCleared = 0;
+    let running = false, gameOver = false, initialized = false;
+    const palette = ['#fa668e','#a66bfa','#36c9c4','#ffb648','#5c86f7'];
+
+    function layout() {
+      const rect = canvas.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(280, rect.width); height = width * 1.13;
+      canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      rows = Number(rowsInput.value);
+      if (!initialized) buildField();
+      draw();
+    }
+
+    function buildField() {
+      initialized=true;
+      pegs = []; particles = []; orb = null; targetsCleared = 0; targetTotal = 0;
+      const cols = rows + 1;
+      const gapX = width * .82 / (cols - 1);
+      const gapY = (height * .72) / rows;
+      const startY = 148;
+      for (let r=0; r<rows; r++) {
+        const count = r % 2 === 0 ? cols : cols - 1;
+        for (let c=0; c<count; c++) {
+          const x = width/2 + (c-(count-1)/2)*gapX;
+          const y = startY + r*gapY;
+          const target = Math.random() < .34 || (r===Math.floor(rows/2) && c===Math.floor(count/2));
+          if (target) targetTotal++;
+          pegs.push({x,y,target,active:true,color:palette[Math.floor(Math.random()*palette.length)],phase:Math.random()*Math.PI*2,sway:4+Math.random()*3});
+        }
+      }
+      document.querySelector('#targetCount').textContent=targetTotal;
+      document.querySelector('#cleared').textContent='0';
+    }
+
+    function roundedGem(x,y,r,color,glow=true) {
+      const g=ctx.createLinearGradient(x-r,y-r,x+r,y+r);
+      g.addColorStop(0,'#ffffff'); g.addColorStop(.28,color); g.addColorStop(.7,color); g.addColorStop(1,'#5265b8');
+      ctx.save(); ctx.translate(x,y); ctx.rotate(Math.PI/4);
+      ctx.beginPath(); ctx.roundRect(-r*.78,-r*.78,r*1.56,r*1.56,Math.max(2,r*.22));
+      ctx.fillStyle=g; if(glow){ctx.shadowColor=color;ctx.shadowBlur=16;} ctx.fill();
+      ctx.strokeStyle='#ffffffcc';ctx.lineWidth=1.3;ctx.stroke();
+      ctx.beginPath();ctx.moveTo(-r*.3,-r*.5);ctx.lineTo(r*.05,-r*.05);ctx.lineTo(r*.5,-r*.3);ctx.strokeStyle='#ffffffaa';ctx.lineWidth=1;ctx.stroke();
+      ctx.restore();ctx.shadowBlur=0;
+    }
+
+    function pegPosition(peg,time=performance.now()) {
+      return {x:peg.x+Math.sin(time*.0013+peg.phase)*peg.sway,y:peg.y+Math.cos(time*.001+peg.phase)*peg.sway*.65};
+    }
+
+    function sparkle(x,y,color,blast=false) {
+      const count=blast?42:10;
+      if(blast)particles.push({x,y,life:22,maxLife:22,color:'#fff',type:'ring'});
+      for(let i=0;i<count;i++) {
+        const a=Math.random()*Math.PI*2, speed=(blast?1.7:1)+Math.random()*(blast?5.5:3);
+        particles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:blast?35+Math.random()*30:25+Math.random()*25,maxLife:blast?65:50,color:i%4===0?'#fff':color,size:1.5+Math.random()*(blast?4:2.5),type:Math.random()<.55?'diamond':'dot'});
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0,0,width,height);
+      const launcherX=width/2, launcherY=42;
+      // faint gem-field guide lines
+      ctx.strokeStyle='#dce8f7';ctx.lineWidth=1;
+      for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(width*(.1+i*.2),88);ctx.lineTo(width*(.1+i*.2),height-35);ctx.stroke();}
+      // target gems and ordinary bumpers
+      const time=performance.now();
+      for(const p of pegs) if(p.active) {
+        const pulse=1+Math.sin(performance.now()*.004+p.phase)*.09;
+        const point=pegPosition(p,time);
+        roundedGem(point.x,point.y,(p.target?9:7)*pulse,p.target?p.color:'#f5f8ff',p.target);
+        if(!p.target){ctx.beginPath();ctx.arc(point.x,point.y,8.5*pulse,0,Math.PI*2);ctx.strokeStyle='#8297b8';ctx.lineWidth=1.5;ctx.stroke();}
+        if(p.target){ctx.beginPath();ctx.arc(point.x,point.y,13*pulse,0,Math.PI*2);ctx.strokeStyle=p.color+'55';ctx.lineWidth=1;ctx.stroke();}
+      }
+      // launcher and aim guide
+      const a=Number(angleInput.value)*Math.PI/180;
+      const muzzleX=launcherX+Math.sin(a)*28, muzzleY=launcherY+Math.cos(a)*28;
+      ctx.save();ctx.translate(launcherX,launcherY);ctx.rotate(-a);
+      ctx.fillStyle='#455f91';ctx.beginPath();ctx.roundRect(-7,-8,14,33,7);ctx.fill();
+      ctx.beginPath();ctx.arc(0,0,14,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#90a5c8';ctx.lineWidth=2;ctx.stroke();
+      ctx.restore();
+      if(!orb){ctx.save();ctx.setLineDash([5,6]);ctx.strokeStyle='#687bd0cc';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(muzzleX,muzzleY);ctx.lineTo(muzzleX+Math.sin(a)*120,muzzleY+Math.cos(a)*120);ctx.stroke();ctx.restore();}
+      // particles
+      for(const p of particles){
+        ctx.globalAlpha=Math.max(0,p.life/p.maxLife);
+        if(p.type==='ring'){
+          const radius=(1-p.life/p.maxLife)*58;
+          ctx.beginPath();ctx.arc(p.x,p.y,radius,0,Math.PI*2);ctx.strokeStyle=p.color;ctx.lineWidth=3*(p.life/p.maxLife);ctx.shadowColor='#b46cff';ctx.shadowBlur=12;ctx.stroke();ctx.shadowBlur=0;
+        } else if(p.type==='diamond'){
+          ctx.save();ctx.translate(p.x,p.y);ctx.rotate(Math.PI/4);ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=9;ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size);ctx.restore();ctx.shadowBlur=0;
+        } else {ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();}
+        ctx.globalAlpha=1;
+      }
+      if(orb){
+        const radius=12;
+        ctx.save();ctx.beginPath();ctx.arc(orb.x,orb.y,radius,0,Math.PI*2);ctx.clip();
+        const ballPaint=ctx.createRadialGradient(orb.x-radius*.36,orb.y-radius*.42,1,orb.x,orb.y,radius*1.25);
+        ballPaint.addColorStop(0,'#ffffff');ballPaint.addColorStop(.18,'#ecfbff');ballPaint.addColorStop(.42,'#b7c5e8');ballPaint.addColorStop(.63,'#ff91e8');ballPaint.addColorStop(.78,'#58dfdc');ballPaint.addColorStop(.9,'#5969cb');ballPaint.addColorStop(1,'#fff');
+        ctx.fillStyle=ballPaint;ctx.fillRect(orb.x-radius,orb.y-radius,radius*2,radius*2);
+        for(let i=-2;i<=2;i++){ctx.beginPath();ctx.ellipse(orb.x,orb.y,Math.max(2,radius*(.2+Math.abs(i)*.17)),radius,0,0,Math.PI*2);ctx.strokeStyle=i%2?'#ffffffaa':'#625fbaaa';ctx.lineWidth=1;ctx.stroke();}
+        for(let i=-2;i<=2;i++){ctx.beginPath();ctx.ellipse(orb.x,orb.y,radius,Math.max(2,radius*(.2+Math.abs(i)*.17)),0,0,Math.PI*2);ctx.strokeStyle=i%2?'#ffffff99':'#52cbd6aa';ctx.lineWidth=1;ctx.stroke();}
+        ctx.restore();ctx.beginPath();ctx.arc(orb.x,orb.y,radius,0,Math.PI*2);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.shadowColor='#8c73ff';ctx.shadowBlur=18;ctx.stroke();ctx.shadowBlur=0;
+        ctx.beginPath();ctx.moveTo(orb.x-2,orb.y-17);ctx.lineTo(orb.x,orb.y-12);ctx.lineTo(orb.x+2,orb.y-17);ctx.lineTo(orb.x,orb.y-21);ctx.closePath();ctx.fillStyle='#fff';ctx.shadowColor='#fff';ctx.shadowBlur=12;ctx.fill();ctx.shadowBlur=0;
+      }
+    }
+
+    function finishOrb() {
+      orb=null; running=false; ballsLeft--;
+      document.querySelector('#ballsLeft').textContent=ballsLeft;
+      if(targetsCleared>=targetTotal){
+        gameOver=true;document.querySelector('#message').textContent=`All target gems cleared! Final score: ${score}.`;dropButton.disabled=true;
+        document.querySelector('#endTitle').textContent='Level cleared!';
+        document.querySelector('#endMessage').textContent=`Brilliant shot! You cleared every target and scored ${score} points.`;
+        const current=levels.indexOf(Number(rowsInput.value));
+        nextLevelButton.hidden=false;
+        nextLevelButton.textContent=current<levels.length-1?'NEXT LEVEL':'REPLAY EXPERT';
+        endScreen.hidden=false;nextLevelButton.focus();
+      }
+      else if(ballsLeft<=0){
+        gameOver=true;document.querySelector('#message').textContent=`Out of orbs! You cleared ${targetsCleared} of ${targetTotal} targets.`;dropButton.disabled=true;
+        document.querySelector('#endTitle').textContent='Game Over';
+        document.querySelector('#endMessage').textContent=`You cleared ${targetsCleared} of ${targetTotal} target gems and scored ${score} points.`;
+        nextLevelButton.hidden=true;endScreen.hidden=false;document.querySelector('#retryButton').focus();
+      }
+      else document.querySelector('#message').textContent=`Orb used. ${ballsLeft} balls left — ${targetsCleared} targets cleared.`;
+      draw();
+    }
+
+    function animate() {
+      if(!orb) return;
+      orb.vy+=.1; orb.x+=orb.vx; orb.y+=orb.vy;
+      if(orb.x<10){orb.x=10;orb.vx=Math.abs(orb.vx)*.88;}
+      if(orb.x>width-10){orb.x=width-10;orb.vx=-Math.abs(orb.vx)*.88;}
+      for(const peg of pegs) {
+        if(!peg.active) continue;
+        const point=pegPosition(peg);
+        const dx=orb.x-point.x,dy=orb.y-point.y,d=Math.hypot(dx,dy),min=peg.target?18:16;
+        if(d<min&&d>0){
+          const nx=dx/d,ny=dy/d;orb.x=point.x+nx*min;orb.y=point.y+ny*min;
+          const dot=orb.vx*nx+orb.vy*ny;
+          if(dot<0){orb.vx-=1.88*dot*nx;orb.vy-=1.88*dot*ny;}
+          peg.active=false;
+          if(peg.target){targetsCleared++;score+=100;sparkle(point.x,point.y,peg.color,true);document.querySelector('#cleared').textContent=targetsCleared;}
+          else {score+=10;sparkle(point.x,point.y,'#a8c6ed');}
+          document.querySelector('#score').textContent=score;
+        }
+      }
+      for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.life--;}
+      particles=particles.filter(p=>p.life>0);
+      if(orb.y>height-22){finishOrb();return;}
+      draw();requestAnimationFrame(animate);
+    }
+
+    document.querySelector('#controls').addEventListener('submit',event=>{
+      event.preventDefault();if(running||gameOver)return;
+      const angle=Number(angleInput.value)*Math.PI/180,speed=8.5;
+      orb={x:width/2+Math.sin(angle)*28,y:42+Math.cos(angle)*28,vx:Math.sin(angle)*speed,vy:Math.cos(angle)*speed};
+      running=true;document.querySelector('#message').textContent='Gem bounce!';
+      requestAnimationFrame(animate);
+    });
+    angleInput.addEventListener('input',()=>{document.querySelector('#angleLabel').textContent=`${angleInput.value} deg`;if(!running)draw();});
+    function resetGame() {
+      score=0;ballsLeft=10;targetsCleared=0;gameOver=false;running=false;orb=null;dropButton.disabled=false;endScreen.hidden=true;
+      rows=Number(rowsInput.value);
+      document.querySelector('#score').textContent=score;document.querySelector('#ballsLeft').textContent=ballsLeft;
+      document.querySelector('#message').textContent='Aim toward the glowing target gems and launch!';
+      initialized=false;buildField();draw();
+    }
+    rowsInput.addEventListener('change',resetGame);
+    resetButton.addEventListener('click',resetGame);
+    document.querySelector('#retryButton').addEventListener('click',resetGame);
+    nextLevelButton.addEventListener('click',()=>{
+      const current=levels.indexOf(Number(rowsInput.value));
+      rowsInput.value=levels[Math.min(current+1,levels.length-1)];
+      resetGame();
+    });
+    window.addEventListener('resize',layout);
+    layout();
+  </script>
+</body>
+</html>
